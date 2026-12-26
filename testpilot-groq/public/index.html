@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TestPilot</title>
+<style>body{font:16px system-ui;max-width:900px;margin:0 auto;padding:24px;background:#eef2f7;color:#152238}h1{font-size:2.2rem;margin:0}label{display:block;margin:18px 0 6px;font-weight:600}input{font:inherit;width:100%;box-sizing:border-box;padding:10px;border:1px solid #9aa8bd;border-radius:4px;background:#fff}button,a.dl{font:inherit;display:inline-block;margin-top:20px;padding:11px 22px;background:#1f3864;color:#fff;border:0;border-radius:4px;cursor:pointer}button:disabled{opacity:.6}iframe{width:100%;height:70vh;border:1px solid #9aa8bd;margin-top:16px;background:#fff}</style>
+<h1>TestPilot</h1><p>Test a website by address, or upload a built site as a ZIP.</p>
+<form id="f">
+<label for="u">Website address</label><input id="u" name="url" type="url" placeholder="https://example.com">
+<label for="s">Or a site ZIP (must contain index.html)</label><input id="s" name="site" type="file" accept=".zip">
+<label for="t">Test cases, optional (JSON, see sample-tests.json)</label><input id="t" name="tests" type="file" accept=".json">
+<label><input type="checkbox" name="ai" value="1" style="width:auto"> Let AI write test cases (use on test sites only)</label>
+<button>Run tests</button></form>
+<p id="m" role="status"></p><div id="o"></div>
+<script>
+f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;o.innerHTML='';m.textContent='Running tests. This can take a few minutes.';
+try{const r=await fetch('/run',{method:'POST',body:new FormData(f)});if(!r.ok)throw new Error(await r.text());
+const a=document.createElement('a');a.className='dl';a.textContent='Download Excel, Word and HTML reports';a.download='test-results.zip';a.href=URL.createObjectURL(await r.blob());o.append(a);m.textContent='Done.'}catch(x){m.textContent='Run failed: '+x.message}b.disabled=false}
+</script>
