@@ -1,0 +1,3 @@
+[{"name":"Wrong password is rejected","steps":[
+{"click":"#login2"},{"fill":"#loginusername","value":"test"},{"fill":"#loginpassword","value":"wrong-pass-123"},
+{"click":"button:has-text('Log in')"},{"expectDialog":"Wrong password"}]}]
